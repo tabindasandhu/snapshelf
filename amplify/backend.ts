@@ -18,14 +18,12 @@ import { storage } from './storage/resource';
 
 const backend = defineBackend({ auth, data, storage, restApi, postConfirmation });
 
-// Group roles would bypass per-user S3 rules
 const attachments = backend.auth.stack.node
   .findAll()
   .filter((c) => c instanceof CfnIdentityPoolRoleAttachment);
 if (attachments.length === 0) throw new Error('Role attachment not found');
 attachments.forEach((c) => c.addPropertyDeletionOverride('RoleMappings'));
 
-// REST API: Lambda needs the bucket
 const apiLambda = backend.restApi.resources.lambda;
 const bucket = backend.storage.resources.bucket;
 const apiStack = Stack.of(apiLambda);
@@ -47,7 +45,6 @@ const api = new RestApi(apiStack, 'SnapshelfRestApi', {
     allowHeaders: Cors.DEFAULT_HEADERS,
   },
 });
-// Let browsers read rejected requests
 api.addGatewayResponse('Default4xx', {
   type: ResponseType.DEFAULT_4XX,
   responseHeaders: { 'Access-Control-Allow-Origin': "'*'" },
@@ -65,7 +62,6 @@ api.root.addResource('photos').addMethod('DELETE', integration, secured);
 
 backend.addOutput({ custom: { restApiUrl: api.url } });
 
-// CloudWatch alarms and dashboard
 new Alarm(apiStack, 'LambdaErrorAlarm', {
   metric: apiLambda.metricErrors({ period: Duration.minutes(1) }),
   threshold: 1,

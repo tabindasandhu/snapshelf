@@ -8,7 +8,6 @@ const cognito = new CognitoIdentityProviderClient();
 const DEFAULT_GROUP = 'Users';
 
 export const handler: PostConfirmationTriggerHandler = async (event) => {
-  // Skip password reset confirmations
   if (event.triggerSource !== 'PostConfirmation_ConfirmSignUp') return event;
 
   await cognito.send(

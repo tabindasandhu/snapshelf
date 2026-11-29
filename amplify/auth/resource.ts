@@ -1,7 +1,6 @@
 import { defineAuth, secret } from '@aws-amplify/backend';
 import { postConfirmation } from './post-confirmation/resource';
 
-// Amplify build sets these two variables
 const { AWS_BRANCH, AWS_APP_ID } = process.env;
 const urls = ['http://localhost:5173/'];
 if (AWS_BRANCH && AWS_APP_ID) {

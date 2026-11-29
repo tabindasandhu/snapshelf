@@ -7,8 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint . --max-warnings 0",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format": "node scripts/format-check.js --write",
+    "format:check": "node scripts/format-check.js",
     "typecheck": "tsc --noEmit -p amplify/tsconfig.json"
   },
   "dependencies": {

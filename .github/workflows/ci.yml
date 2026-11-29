@@ -56,9 +56,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      # Fail only on shipped dependencies
       - run: npm audit --omit=dev --audit-level=high
-      # Report build tooling findings too
       - run: npm audit || true
       - name: Snyk scan
         if: env.SNYK_TOKEN != ''

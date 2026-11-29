@@ -8,6 +8,10 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
+    files: ['scripts/**/*.js'],
+    languageOptions: { globals: globals.node },
+  },
+  {
     files: ['src/**/*.{js,jsx}'],
     languageOptions: {
       globals: globals.browser,
@@ -16,7 +20,6 @@ export default tseslint.config(
     plugins: { 'react-hooks': reactHooks },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      // JSX component usage counts as use
       '@typescript-eslint/no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z]' }],
     },
   },

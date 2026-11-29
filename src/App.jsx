@@ -24,7 +24,6 @@ export default function App({ signOut }) {
         groups: claims['cognito:groups'] ?? [],
       });
     });
-    // Live GraphQL query of all photos
     const subscription = client.models.Photo.observeQuery().subscribe({
       next: ({ items }) =>
         setPhotos([...items].sort((a, b) => b.createdAt.localeCompare(a.createdAt))),
@@ -72,7 +71,6 @@ export default function App({ signOut }) {
 
   function deletePhoto(photo) {
     run(async () => {
-      // Admins delete others' files via REST
       if (isMine(photo)) await remove({ path: photo.path });
       else await callApi(`photos?path=${encodeURIComponent(photo.path)}`, 'DELETE');
       const { errors } = await client.models.Photo.delete({ id: photo.id });
