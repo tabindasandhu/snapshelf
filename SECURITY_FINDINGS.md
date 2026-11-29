@@ -14,17 +14,21 @@ bundle. CI fails on high or critical findings in shipped dependencies and prints
 rest. They are accepted until Amplify releases updated packages. `npm audit fix --force`
 was not used because it can install breaking versions.
 
-## Other tools
+## CI results
 
-Record results here after the first GitHub Actions run.
+From [GitHub Actions run 46307894398](https://github.com/tabindasandhu/snapshelf/actions/runs/46307894398).
 
-| Tool                                | Result         |
-| ----------------------------------- | -------------- |
-| ESLint                              | Passed locally |
-| Prettier                            | Passed locally |
-| Gitleaks                            | Not yet run    |
-| CodeQL                              | Not yet run    |
-| Snyk (optional, needs `SNYK_TOKEN`) | Not yet run    |
+| Tool                             | Result                              |
+| -------------------------------- | ----------------------------------- |
+| ESLint and type check            | Passed                              |
+| Prettier                         | Passed                              |
+| Gitleaks                         | No leaks found                      |
+| CodeQL                           | Passed, 0 open alerts               |
+| npm audit (shipped dependencies) | 0 vulnerabilities                   |
+| npm audit (all dependencies)     | 52, as described above              |
+| Snyk (optional)                  | Skipped, no `SNYK_TOKEN` configured |
+
+The run warned that some actions target Node.js 20 and ran on Node.js 24.
 
 ## Known design limitation
 
