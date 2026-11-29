@@ -5,6 +5,7 @@ const schema = a.schema({
     .model({
       path: a.string().required(),
       caption: a.string(),
+      owner: a.string(),
     })
     .authorization((allow) => [
       allow.authenticated().to(['read']),

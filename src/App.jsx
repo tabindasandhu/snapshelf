@@ -21,6 +21,7 @@ export default function App({ signOut }) {
       setMe({
         id: claims.sub,
         email: claims.email,
+        username: claims['cognito:username'],
         groups: claims['cognito:groups'] ?? [],
       });
     });
@@ -33,7 +34,9 @@ export default function App({ signOut }) {
   }, []);
 
   const isAdmin = me?.groups.includes('Admins') ?? false;
-  const isMine = (photo) => Boolean(me && photo.owner?.startsWith(me.id));
+  const isMine = (photo) =>
+    photo.owner?.split('::').some((part) => part === me?.id || part === me?.username) ??
+    false;
 
   async function run(task) {
     setBusy(true);
